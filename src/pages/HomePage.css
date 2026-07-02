@@ -1,0 +1,81 @@
+.home-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+.home-main { flex: 1; min-width: 0; }
+
+/* ── PROMO ── */
+.promo-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.promo-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+.promo-icon { font-size: 28px; flex-shrink: 0; }
+.promo-title { font-weight: 700; font-size: 13px; }
+.promo-desc  { color: var(--gray-500); font-size: 12px; }
+
+/* ── PRODUCTS SECTION ── */
+.products-section { margin-bottom: 36px; }
+
+/* ── CATEGORY GRID ── */
+.cat-grid-section { margin-bottom: 32px; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.cat-grid-item {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--gray-700);
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  text-align: center;
+}
+.cat-grid-item:hover {
+  box-shadow: var(--shadow-hover);
+  color: var(--green);
+  transform: translateY(-2px);
+}
+.cat-grid-icon { font-size: 28px; }
+.cat-grid-label { font-size: 11px; line-height: 1.3; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .cat-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 900px) {
+  .promo-cards { grid-template-columns: repeat(2, 1fr); }
+  .cat-grid    { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .home-layout { flex-direction: column; }
+  .cat-grid    { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .cat-grid      { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .promo-cards   { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .promo-card    { padding: 10px 10px; gap: 8px; }
+  .promo-icon    { font-size: 22px; }
+  .promo-title   { font-size: 12px; }
+  .promo-desc    { font-size: 11px; }
+}
